@@ -408,6 +408,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mouseSensitivity: 0.1
   targetDistance: 200
+  missilePrefab: {fileID: 8004383783058103163, guid: e365283d6ca49ec74a1721c347cd0dcd, type: 3}
 --- !u!4 &1878335565
 Transform:
   m_ObjectHideFlags: 0

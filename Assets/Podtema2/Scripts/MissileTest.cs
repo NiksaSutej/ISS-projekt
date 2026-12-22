@@ -12,6 +12,9 @@ public class MissileTest : MonoBehaviour
     public float mouseSensitivity = 0.1f;
     public float targetDistance = 200f;
 
+    [Tooltip("Prefab rakete. Ako je prazno, raketa se slaže u kodu od cilindra.")]
+    public Missile missilePrefab;
+
     Camera cam;
     Transform aimPoint;
     GameObject target;
@@ -55,20 +58,29 @@ public class MissileTest : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.Locked;
 
-        // Ishodiste je prazan objekt, a vidljivi cilindar njegovo dijete,
-        // jer je cilindar po defaultu okrenut uzduz osi Y.
-        GameObject body = new GameObject("Missile");
-        body.transform.position = cam.transform.TransformPoint(new Vector3(0.8f, -0.4f, 1.5f));
-        body.transform.rotation = cam.transform.rotation;
+        Vector3 position = cam.transform.TransformPoint(new Vector3(0.8f, -0.4f, 1.5f));
 
-        GameObject visual = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        Destroy(visual.GetComponent<Collider>());
-        visual.transform.SetParent(body.transform, false);
-        visual.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-        visual.transform.localScale = new Vector3(0.3f, 0.6f, 0.3f);
-        visual.GetComponent<Renderer>().material.color = Color.red;
+        if (missilePrefab != null)
+        {
+            missile = Instantiate(missilePrefab, position, cam.transform.rotation);
+        }
+        else
+        {
+            // Ishodiste je prazan objekt, a vidljivi cilindar njegovo dijete,
+            // jer je cilindar po defaultu okrenut uzduz osi Y.
+            GameObject body = new GameObject("Missile");
+            body.transform.SetPositionAndRotation(position, cam.transform.rotation);
 
-        missile = body.AddComponent<Missile>();
+            GameObject visual = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            Destroy(visual.GetComponent<Collider>());
+            visual.transform.SetParent(body.transform, false);
+            visual.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            visual.transform.localScale = new Vector3(0.3f, 0.6f, 0.3f);
+            visual.GetComponent<Renderer>().material.color = Color.red;
+
+            missile = body.AddComponent<Missile>();
+        }
+
         missile.Exploded += ShowExplosion;
         missile.Launch(aimPoint);
     }
