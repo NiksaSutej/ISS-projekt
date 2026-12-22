@@ -136,3 +136,9 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Lokalne upute za Claude Code (ne ide na GitHub)
+CLAUDE.local.md
+
+# Osobne postavke VS Code
+.vscode/
